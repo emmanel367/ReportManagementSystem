@@ -1,0 +1,77 @@
+﻿@{
+    ViewBag.Title = "ReadRPT";
+}
+<link href="~/Content/Readrpt.css" rel="stylesheet" />
+<div class="jumbotron">
+    <h1>Report Management System</h1>
+    <p>Consolidate & Gerate Your Reports</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <select id="Company">
+            <option value="ECOM">ECOM</option>
+            <option value="BlueSkies">Blue Skies</option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <select id="Report">
+            <option value="PayrollSummary.rpt">Payroll Summary</option>
+            <option value="Variance.rpt">Variance</option>
+            <option value="Journal.rpt">Journal</option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <select id="Period">
+            <option value="24">24</option>
+            <option value="23">23</option>
+            <option value="22">22</option>
+            <option value="21">21</option>
+            <option value="20">20</option>
+            <option value="19">19</option>
+            <option value="18">18</option>
+            <option value="17">17</option>
+            <option value="16">16</option>
+            <option value="15">15</option>
+            <option value="14">14</option>
+            <option value="13">13</option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <select id="Period2">
+            <option value="24">24</option>
+            <option value="23">23</option>
+            <option value="22">22</option>
+            <option value="21">21</option>
+            <option value="20">20</option>
+            <option value="19">19</option>
+            <option value="18">18</option>
+            <option value="17">17</option>
+            <option value="16">16</option>
+            <option value="15">15</option>
+            <option value="14">14</option>
+            <option value="13">13</option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <button onclick="LoadReport()">Load Report</button>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function LoadReport() {
+        window.location.href = '/Report?Company=' +
+            document.getElementById('Company').value +
+            '&Report=' + document.getElementById('Report').value +
+            '&Period=' + document.getElementById('Period').value +
+            '&Period2=' + document.getElementById('Period2').value;
+    }
+</script>

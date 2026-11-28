@@ -1,0 +1,60 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link href="~/Content/dash.css" rel="stylesheet" />
+
+<div class="dashboard-container">
+    <div class="dashboard-title"><h2>Dashboard</h2></div>
+    <div class="dashboard-grid">
+        <div class="dashboard-card"> <div class="chart-title"> Work Zone Analysis for All Teams </div><canvas id="workZoneChart"></canvas></div>
+        <div class="dashboard-card"> <div class="chart-title"> Report Generated 2026 </div><canvas id="histogramChart"></canvas></div>
+        <div class="dashboard-card"> <div class="chart-title"> Bell Curve </div> <canvas id="bellCurveChart"></canvas> </div>
+        <div class="dashboard-card"><div class="chart-title"> Productive Hours Distribution </div><canvas id="boxChart"></canvas></div>
+        <div class="dashboard-card"><div class="chart-title"> Summary Metrics </div><canvas id="summaryChart"></canvas></div>
+        <div class="dashboard-card"><div class="chart-title"> Top Performers </div><canvas id="topPerformersChart"></canvas></div>
+    </div>
+</div>
+
+<script>
+(function(){
+    function createCharts(){
+        if (!window.Chart) { console.error('Chart.js not available'); return; }
+        try {
+            // WORK ZONE
+            new Chart(document.getElementById('workZoneChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['0-15 Mins', '15-30 Mins', '30-60 Mins', '60-90 Mins', '>90 Mins'],
+                    datasets: [
+                        { type: 'bar', label: 'Incidents/Day', data: [1, 1.8, 1, 1, 1], backgroundColor: ['#ff3b30', '#f5a623', '#5cb85c', '#5cb85c', '#5cb85c' ] },
+                        { type: 'line', label: 'Avg Duration', data: [10,25,40,60,90], borderColor: '#9e9e9e', backgroundColor: '#9e9e9e', tension: 0.4, yAxisID: 'y1' }
+                    ]
+                },
+                options: { responsive: true, scales: { y: { beginAtZero: true, max: 2 }, y1: { position: 'right', beginAtZero: true, max: 120, grid: { drawOnChartArea: false } } } }
+            });
+
+            // SUMMARY
+            new Chart(document.getElementById('summaryChart'), { type: 'doughnut', data: { labels: ['Completed','In Progress','Pending'], datasets: [{ data: [65,20,15], backgroundColor: ['#2f7dbd','#f5a623','#ff3b30'] }] }, options: { responsive: true, plugins: { legend: { position: 'bottom' } } } });
+
+            // TOP PERFORMERS
+            new Chart(document.getElementById('topPerformersChart'), { type: 'bar', data: { labels: ['Alice','Bob','Charlie','Dana'], datasets: [{ label: 'Score', data: [95,88,82,75], backgroundColor: ['#7cb5ec','#5cb85c','#f5a623','#9e9e9e'] }] }, options: { responsive: true, indexAxis: 'y', scales: { x: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } } });
+
+            // HISTOGRAM
+            new Chart(document.getElementById('histogramChart'), { type: 'bar', data: { labels: ['0-2','2-4','4-6','6-8','8-10','10-12'], datasets: [{ label: 'Users', data: [0,3,6,32,32,6], backgroundColor: '#2f7dbd' }] }, options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
+
+            // BELL CURVE
+            new Chart(document.getElementById('bellCurveChart'), { type: 'line', data: { labels: [0,10,20,30,40,50,60,70], datasets: [{ label: 'Bell Curve', data: [0,2,8,14,13,8,2,0], borderColor: 'orange', backgroundColor: 'rgba(255,165,0,0.7)', fill: true, tension: 0.4 }, { type: 'scatter', label: 'Productive Hours', data: [{ x:5,y:8 }, { x:10,y:9 }, { x:20,y:7 }, { x:30,y:10 }, { x:40,y:8 }, { x:50,y:11 }, { x:60,y:9 } ], backgroundColor: 'black' }] }, options: { responsive: true } });
+
+            // BOX
+            new Chart(document.getElementById('boxChart'), { type: 'bar', data: { labels: ['Customer Success','Implementation','Professional Services','Workflow CoE','OVERALL'], datasets: [{ label: 'Mean Hours', data: [10,9,9.5,9,9], backgroundColor: '#7cb5ec' }] }, options: { responsive: true, plugins: { legend: { display: true } }, scales: { y: { beginAtZero: true, max: 20 } } } });
+        } catch(e){ console.error('Chart init failed', e); }
+    }
+
+    if (document.readyState === 'complete' || document.readyState === 'interactive') createCharts();
+    else document.addEventListener('DOMContentLoaded', createCharts);
+})();
+</script>

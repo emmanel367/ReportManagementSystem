@@ -1,0 +1,85 @@
+﻿@{
+    ViewBag.Title = " AccessRight ";
+}
+
+@*<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/editor/2.2.2/css/editor.dataTables.min.css" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/editor/2.2.2/js/dataTables.editor.min.js"></script>*@
+
+<h2> AccessRight </h2>
+
+<table id="AccessRightsTable" class="display" style="width:100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>UserGroupID</th>
+            <th>ModuleID</th>
+            <th>ModuleActionID</th>
+            <th>Active</th>
+            <th>Created By</th>
+            <th>Created Date</th>
+            <th>ModifiedBy</th>
+            <th>Modified Date</th>
+        </tr>
+    </thead>
+</table>
+
+<script>
+    var editor;
+
+    $(document).ready(function () {
+
+        editor = new $.fn.dataTable.Editor({
+            ajax: {
+                url: '@Url.Action("CRUD", "AccessRight")',
+                type: 'POST'
+            },
+            table: "#AccessRightsTable",
+
+            fields: [
+                { label: "UserGroupID", name: "UserGroupID" },
+                { label: "ModuleID", name: "ModuleID" },
+                { label: "ModuleActionID", name: "ModuleActionID" },
+                { label: "Active", name: "Active", type: "checkbox", separator: "|", options: [{ label: '', value: true }] },
+                { label: "CreatedBy", name: "CreatedBy" },
+                { label: "DateCreated", name: "DateCreated", type: "datetime", def: function () { return new Date(); }, format: "YYYY-MM-DD" },
+                { label: "ModifiedBy", name:"ModifiedBy" },
+                { label: "DateModified", name: "DateModified", type: "datetime", def: function () { return new Date(); }, format: "YYYY-MM-DD" }
+
+            ]
+        });
+
+        $('#AccessRightsTable').DataTable({
+            dom: "Bfrtip",
+
+            ajax: {
+                url: '@Url.Action("CRUD", "AccessRight")',
+                type: 'POST'
+            },
+
+            columns: [
+                { data: "ID" },
+                { data: "UserGroupID"},
+                { data: "ModuleID"},
+                { data: "ModuleActionID" },
+                { data: "Active", render: function (data, type, row) { return data ? 'Yes' : 'No'; } },
+                { data: "CreatedBy"},
+                { data: "DateCreated" },
+                { data: "ModifiedBy" },
+                { data: "DateModified" }
+
+            ],
+
+            select: true,
+
+            buttons: [
+                { extend: "create", editor: editor },
+                { extend: "edit", editor: editor },
+                { extend: "remove", editor: editor }
+            ]
+        });
+
+    });
+</script>

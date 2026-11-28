@@ -1,0 +1,121 @@
+USE [master]
+GO
+/****** Object:  Database [ReportManagementSystem]    Script Date: 5/20/2026 3:21:08 PM ******/
+CREATE DATABASE [ReportManagementSystem]
+
+USE [ReportManagementSystem]
+GO
+/****** Object:  Table [dbo].[Company]    Script Date: 5/20/2026 3:21:09 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Company](
+	[ID] [int] NOT NULL,
+	[Description] [nvarchar](255) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Consolidation]    Script Date: 5/20/2026 3:21:09 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Consolidation](
+	[ID] [int] NOT NULL,
+	[DatabaseID] [int] NOT NULL,
+	[QueryID] [int] NOT NULL,
+	[ReportID] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Database]    Script Date: 5/20/2026 3:21:09 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Database](
+	[ID] [int] NOT NULL,
+	[Description] [nvarchar](255) NULL,
+	[CompanyID] [int] NOT NULL,
+	[PhysicalName] [nvarchar](255) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Query]    Script Date: 5/20/2026 3:21:09 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Query](
+	[ID] [int] NOT NULL,
+	[Description] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Report]    Script Date: 5/20/2026 3:21:09 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Report](
+	[ID] [int] NOT NULL,
+	[Description] [nvarchar](255) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)
+) ON [PRIMARY]
+GO
+INSERT [dbo].[Company] ([ID], [Description]) VALUES (1, N'ECOM')
+GO
+INSERT [dbo].[Company] ([ID], [Description]) VALUES (2, N'BlueSkies')
+GO
+INSERT [dbo].[Consolidation] ([ID], [DatabaseID], [QueryID], [ReportID]) VALUES (1, 1, 1, 1)
+GO
+INSERT [dbo].[Consolidation] ([ID], [DatabaseID], [QueryID], [ReportID]) VALUES (2, 2, 1, 1)
+GO
+INSERT [dbo].[Consolidation] ([ID], [DatabaseID], [QueryID], [ReportID]) VALUES (3, 3, 1, 1)
+GO
+INSERT [dbo].[Consolidation] ([ID], [DatabaseID], [QueryID], [ReportID]) VALUES (4, 4, 1, 1)
+GO
+INSERT [dbo].[Database] ([ID], [Description], [CompanyID], [PhysicalName]) VALUES (1, N'AGL', 1, N'EnquestWeb_AGL')
+GO
+INSERT [dbo].[Database] ([ID], [Description], [CompanyID], [PhysicalName]) VALUES (2, N'Kiteco', 1, N'EnquestWeb_AGL')
+GO
+INSERT [dbo].[Database] ([ID], [Description], [CompanyID], [PhysicalName]) VALUES (3, N'BlueSkies', 2, N'EnquestWeb_AGL')
+GO
+INSERT [dbo].[Database] ([ID], [Description], [CompanyID], [PhysicalName]) VALUES (4, N'EuraCare', 2, N'EnquestWeb_AGL')
+GO
+INSERT [dbo].[Query] ([ID], [Description]) VALUES (1, N'SELECT @Company AS [Company], @Database AS [Database], E.Emp_Code,E.Emp_Name FROM [@PhysicalName].dbo.[tblEmployee] AS E')
+GO
+INSERT [dbo].[Report] ([ID], [Description]) VALUES (1, N'Test.rpt')
+GO
+ALTER TABLE [dbo].[Consolidation]  WITH CHECK ADD FOREIGN KEY([DatabaseID])
+REFERENCES [dbo].[Database] ([ID])
+GO
+ALTER TABLE [dbo].[Consolidation]  WITH CHECK ADD FOREIGN KEY([QueryID])
+REFERENCES [dbo].[Query] ([ID])
+GO
+ALTER TABLE [dbo].[Consolidation]  WITH CHECK ADD FOREIGN KEY([ReportID])
+REFERENCES [dbo].[Report] ([ID])
+GO
+ALTER TABLE [dbo].[Database]  WITH CHECK ADD FOREIGN KEY([CompanyID])
+REFERENCES [dbo].[Company] ([ID])
+GO
+USE [master]
+GO
+ALTER DATABASE [ReportManagementSystem] SET  READ_WRITE 
+GO

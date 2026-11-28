@@ -1,0 +1,107 @@
+--Create Database [EnquestWeb_AGL];
+--GO
+--Use [EnquestWeb_AGL];
+--GO
+
+CREATE TABLE [dbo].[tblEmployee](
+	[TenantId] [bigint] NOT NULL,
+	[Cmp_Id] [bigint] NOT NULL,
+	[Emp_Id] [bigint] IDENTITY(1,1) NOT NULL,
+	[Emp_Code] [nvarchar](100) NULL,
+	[Emp_Payroll_No] [nvarchar](100) NULL,
+	[Emp_Title] [bigint] NULL,
+	[Emp_First_Name] [nvarchar](100) NOT NULL,
+	[Emp_Middle_Name] [nvarchar](100) NULL,
+	[Emp_Last_Name] [nvarchar](100) NOT NULL,
+	[Emp_Name] [nvarchar](300) NOT NULL,
+	[Emp_Gender] [bigint] NOT NULL,
+	[Emp_Join_Date] [datetime] NOT NULL,
+	[Emp_Dept_Id] [bigint] NULL,
+	[Emp_SubDepartment_Id] [bigint] NULL,
+	[Emp_Location_Id] [bigint] NULL,
+	[Emp_Desig_Id] [bigint] NULL,
+	[Employment_Type] [int] NOT NULL,
+	[Emp_ReportingManager_Id] [int] NULL,
+	[Emp_Birth_Date] [datetime] NULL,
+	[Emp_Religion_Id] [bigint] NULL,
+	[Emp_Tribe_Id] [bigint] NULL,
+	[Emp_MaritalStatus_Id] [bigint] NULL,
+	[Emp_Anneversary_Date] [datetime] NULL,
+	[Emp_Children] [tinyint] NOT NULL,
+	[Emp_Dependents] [decimal](18, 6) NOT NULL,
+	[Emp_Nationality_Id] [bigint] NULL,
+	[Emp_MotherTongue_Id] [bigint] NULL,
+	[Emp_Ethnicity_Id] [bigint] NULL,
+	[Emp_Class_Id] [bigint] NULL,
+	[Is_Active] [bit] NOT NULL,
+	[Is_Separate] [bit] NOT NULL,
+	[Emp_IsBlackList] [bit] NOT NULL,
+	[Emp_BlackListReason] [nvarchar](300) NULL,
+	[Category_Id] [bigint] NULL,
+	[Emp_WeekOff_Type] [int] NOT NULL,
+	[Holiday_Calendar_Id] [bigint] NULL,
+	[OrgUnit_Id] [bigint] NULL,
+	[Emp_Photo] [nvarchar](200) NULL,
+	[Emp_PaymentDeductionProfile_Id] [bigint] NULL,
+	[IS_First_Job_in_Kenya] [bit] NOT NULL,
+	[Emp_BlackListDate] [datetime] NULL,
+	[IS_PostData] [bit] NOT NULL,
+	[BoardingProcess_Status] [smallint] NOT NULL,
+	[Retirement_Date] [datetime] NULL,
+	[Is_Probation] [bit] NOT NULL,
+	[Is_Contract] [bit] NOT NULL,
+	[Emp_IsOnHold] [bit] NOT NULL,
+	[Emp_HoldDate] [date] NULL,
+	[Emp_HoldRemarks] [nvarchar](300) NULL,
+	[Position_Id] [bigint] NULL,
+	[Latitude] [nvarchar](50) NULL,
+	[Langitude] [nvarchar](50) NULL,
+	[Emp_Signature] [nvarchar](600) NULL,
+	[MasterOne_Id] [bigint] NULL,
+	[MasterTwo_Id] [bigint] NULL,
+	[IsDirector] [bit] NULL,
+	[IsExpatriate] [bit] NULL,
+	[Last_Job_In_Rwanda_For_Expatriate] [bit] NULL,
+	[StaffCategory] [int] NULL,
+	[Highest_Skill_Obtained] [nvarchar](100) NULL,
+	[Highest_Academic_Level] [int] NULL,
+	[IsJunior] [bit] NULL,
+	[Emp_AgedDependent] [tinyint] NULL,
+	[Emp_DisabledDependents] [tinyint] NULL,
+	[Old_Age_Relief_Applicable] [bit] NULL,
+	[Highest_Training_by_Employer] [nvarchar](100) NULL,
+	[Duration_Of_Training] [decimal](18, 6) NULL,
+	[Request_Status] [smallint] NOT NULL,
+	[Is_MetroCity] [bit] NOT NULL,
+	[EmailDocumentPassword] [nvarchar](100) NULL,
+	[Emp_SageCompayRuleCode] [nvarchar](100) NULL,
+	[Login_C_Id] [bigint] NOT NULL,
+	[CSysDate] [datetime] NOT NULL,
+	[Login_U_Id] [bigint] NULL,
+	[USysDate] [datetime] NULL,
+	[Login_D_Id] [bigint] NULL,
+	[DSysDate] [datetime] NULL,
+	[RemoteId] [uniqueidentifier] NOT NULL,
+	[ManualRemoteId] [nvarchar](50) NULL,
+	[Is_Deleted] [bit] NOT NULL,
+	[TimeStamps] [timestamp] NOT NULL,
+	[Emp_CMUChildren] [tinyint] NULL,
+	[Emp_TransportLocation_Id] [bigint] NULL,
+ CONSTRAINT [PK_tblEmployee] PRIMARY KEY CLUSTERED 
+(
+	[Emp_Id] ASC
+)
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[tblEmployee] ON 
+GO
+INSERT [dbo].[tblEmployee] ([TenantId], [Cmp_Id], [Emp_Id], [Emp_Code], [Emp_Payroll_No], [Emp_Title], [Emp_First_Name], [Emp_Middle_Name], [Emp_Last_Name], [Emp_Name], [Emp_Gender], [Emp_Join_Date], [Emp_Dept_Id], [Emp_SubDepartment_Id], [Emp_Location_Id], [Emp_Desig_Id], [Employment_Type], [Emp_ReportingManager_Id], [Emp_Birth_Date], [Emp_Religion_Id], [Emp_Tribe_Id], [Emp_MaritalStatus_Id], [Emp_Anneversary_Date], [Emp_Children], [Emp_Dependents], [Emp_Nationality_Id], [Emp_MotherTongue_Id], [Emp_Ethnicity_Id], [Emp_Class_Id], [Is_Active], [Is_Separate], [Emp_IsBlackList], [Emp_BlackListReason], [Category_Id], [Emp_WeekOff_Type], [Holiday_Calendar_Id], [OrgUnit_Id], [Emp_Photo], [Emp_PaymentDeductionProfile_Id], [IS_First_Job_in_Kenya], [Emp_BlackListDate], [IS_PostData], [BoardingProcess_Status], [Retirement_Date], [Is_Probation], [Is_Contract], [Emp_IsOnHold], [Emp_HoldDate], [Emp_HoldRemarks], [Position_Id], [Latitude], [Langitude], [Emp_Signature], [MasterOne_Id], [MasterTwo_Id], [IsDirector], [IsExpatriate], [Last_Job_In_Rwanda_For_Expatriate], [StaffCategory], [Highest_Skill_Obtained], [Highest_Academic_Level], [IsJunior], [Emp_AgedDependent], [Emp_DisabledDependents], [Old_Age_Relief_Applicable], [Highest_Training_by_Employer], [Duration_Of_Training], [Request_Status], [Is_MetroCity], [EmailDocumentPassword], [Emp_SageCompayRuleCode], [Login_C_Id], [CSysDate], [Login_U_Id], [USysDate], [Login_D_Id], [DSysDate], [RemoteId], [ManualRemoteId], [Is_Deleted], [Emp_CMUChildren], [Emp_TransportLocation_Id]) VALUES (1, 1, 1, N'EMP000001', N'94009384', NULL, N'Kofi', NULL, N'Mensah', N'Kofi Mensah', 8, CAST(N'2023-03-01T00:00:00.000' AS DateTime), 2, NULL, 1, 90, 1, NULL, CAST(N'1983-03-05T00:00:00.000' AS DateTime), NULL, NULL, NULL, NULL, 0, CAST(0.000000 AS Decimal(18, 6)), NULL, NULL, NULL, 21, 1, 0, 0, NULL, 8, 1, 1, 1, NULL, 1, 0, NULL, 0, 0, NULL, 0, 0, 0, NULL, NULL, 2, NULL, NULL, NULL, NULL, 1, NULL, 0, NULL, 7, NULL, NULL, 1, 0, NULL, 0, NULL, NULL, 1, 0, NULL, NULL, 1, CAST(N'2025-03-15T15:46:10.723' AS DateTime), 1, CAST(N'2026-02-10T06:50:20.903' AS DateTime), NULL, NULL, N'f9b37a8e-b48c-4382-b7b8-e3a079467051', NULL, 0, NULL, NULL)
+GO
+INSERT [dbo].[tblEmployee] ([TenantId], [Cmp_Id], [Emp_Id], [Emp_Code], [Emp_Payroll_No], [Emp_Title], [Emp_First_Name], [Emp_Middle_Name], [Emp_Last_Name], [Emp_Name], [Emp_Gender], [Emp_Join_Date], [Emp_Dept_Id], [Emp_SubDepartment_Id], [Emp_Location_Id], [Emp_Desig_Id], [Employment_Type], [Emp_ReportingManager_Id], [Emp_Birth_Date], [Emp_Religion_Id], [Emp_Tribe_Id], [Emp_MaritalStatus_Id], [Emp_Anneversary_Date], [Emp_Children], [Emp_Dependents], [Emp_Nationality_Id], [Emp_MotherTongue_Id], [Emp_Ethnicity_Id], [Emp_Class_Id], [Is_Active], [Is_Separate], [Emp_IsBlackList], [Emp_BlackListReason], [Category_Id], [Emp_WeekOff_Type], [Holiday_Calendar_Id], [OrgUnit_Id], [Emp_Photo], [Emp_PaymentDeductionProfile_Id], [IS_First_Job_in_Kenya], [Emp_BlackListDate], [IS_PostData], [BoardingProcess_Status], [Retirement_Date], [Is_Probation], [Is_Contract], [Emp_IsOnHold], [Emp_HoldDate], [Emp_HoldRemarks], [Position_Id], [Latitude], [Langitude], [Emp_Signature], [MasterOne_Id], [MasterTwo_Id], [IsDirector], [IsExpatriate], [Last_Job_In_Rwanda_For_Expatriate], [StaffCategory], [Highest_Skill_Obtained], [Highest_Academic_Level], [IsJunior], [Emp_AgedDependent], [Emp_DisabledDependents], [Old_Age_Relief_Applicable], [Highest_Training_by_Employer], [Duration_Of_Training], [Request_Status], [Is_MetroCity], [EmailDocumentPassword], [Emp_SageCompayRuleCode], [Login_C_Id], [CSysDate], [Login_U_Id], [USysDate], [Login_D_Id], [DSysDate], [RemoteId], [ManualRemoteId], [Is_Deleted], [Emp_CMUChildren], [Emp_TransportLocation_Id]) VALUES (1, 1, 2, N'EMP000002', N'94009540', NULL, N'Ama', N'', N'Ghana-Kumi', N'Ama Ghana-Kumi', 8, CAST(N'2023-05-02T00:00:00.000' AS DateTime), 4, NULL, 1, 93, 1, NULL, CAST(N'1991-01-10T00:00:00.000' AS DateTime), NULL, NULL, NULL, NULL, 0, CAST(0.000000 AS Decimal(18, 6)), NULL, NULL, NULL, 2, 1, 1, 0, NULL, 13, 1, 1, 1, NULL, 1, 0, NULL, 0, 0, NULL, 0, 0, 0, NULL, NULL, 2, NULL, NULL, NULL, NULL, 1, NULL, 0, NULL, 6, NULL, NULL, 1, 0, NULL, 0, NULL, NULL, 1, 0, N'', NULL, 1, CAST(N'2025-03-15T16:16:17.400' AS DateTime), 1, CAST(N'2025-06-20T16:22:10.643' AS DateTime), NULL, NULL, N'35e6ada0-8910-4c79-bce1-d6fa07ace202', NULL, 0, NULL, NULL)
+GO
+INSERT [dbo].[tblEmployee] ([TenantId], [Cmp_Id], [Emp_Id], [Emp_Code], [Emp_Payroll_No], [Emp_Title], [Emp_First_Name], [Emp_Middle_Name], [Emp_Last_Name], [Emp_Name], [Emp_Gender], [Emp_Join_Date], [Emp_Dept_Id], [Emp_SubDepartment_Id], [Emp_Location_Id], [Emp_Desig_Id], [Employment_Type], [Emp_ReportingManager_Id], [Emp_Birth_Date], [Emp_Religion_Id], [Emp_Tribe_Id], [Emp_MaritalStatus_Id], [Emp_Anneversary_Date], [Emp_Children], [Emp_Dependents], [Emp_Nationality_Id], [Emp_MotherTongue_Id], [Emp_Ethnicity_Id], [Emp_Class_Id], [Is_Active], [Is_Separate], [Emp_IsBlackList], [Emp_BlackListReason], [Category_Id], [Emp_WeekOff_Type], [Holiday_Calendar_Id], [OrgUnit_Id], [Emp_Photo], [Emp_PaymentDeductionProfile_Id], [IS_First_Job_in_Kenya], [Emp_BlackListDate], [IS_PostData], [BoardingProcess_Status], [Retirement_Date], [Is_Probation], [Is_Contract], [Emp_IsOnHold], [Emp_HoldDate], [Emp_HoldRemarks], [Position_Id], [Latitude], [Langitude], [Emp_Signature], [MasterOne_Id], [MasterTwo_Id], [IsDirector], [IsExpatriate], [Last_Job_In_Rwanda_For_Expatriate], [StaffCategory], [Highest_Skill_Obtained], [Highest_Academic_Level], [IsJunior], [Emp_AgedDependent], [Emp_DisabledDependents], [Old_Age_Relief_Applicable], [Highest_Training_by_Employer], [Duration_Of_Training], [Request_Status], [Is_MetroCity], [EmailDocumentPassword], [Emp_SageCompayRuleCode], [Login_C_Id], [CSysDate], [Login_U_Id], [USysDate], [Login_D_Id], [DSysDate], [RemoteId], [ManualRemoteId], [Is_Deleted], [Emp_CMUChildren], [Emp_TransportLocation_Id]) VALUES (1, 1, 3, N'EMP000003', N'AGL00750', NULL, N'Felicia', N'', N'Cann', N'Felicia Cann', 8, CAST(N'2003-02-03T00:00:00.000' AS DateTime), 10, NULL, 1, 1, 1, NULL, CAST(N'1976-07-22T00:00:00.000' AS DateTime), NULL, NULL, NULL, NULL, 0, CAST(0.000000 AS Decimal(18, 6)), NULL, NULL, NULL, 4, 1, 0, 0, NULL, 13, 1, 1, 1, NULL, 1, 0, NULL, 0, 0, NULL, 0, 0, 0, NULL, NULL, 2, NULL, NULL, NULL, 1, 1, NULL, 0, NULL, 6, NULL, NULL, 1, 0, NULL, 0, NULL, NULL, 1, 0, N'', NULL, 1, CAST(N'2025-03-15T16:16:20.617' AS DateTime), 1, CAST(N'2025-06-20T16:22:16.917' AS DateTime), NULL, NULL, N'8deb43bd-133f-4c23-93ee-09188717711a', NULL, 0, NULL, NULL)
+GO
+INSERT [dbo].[tblEmployee] ([TenantId], [Cmp_Id], [Emp_Id], [Emp_Code], [Emp_Payroll_No], [Emp_Title], [Emp_First_Name], [Emp_Middle_Name], [Emp_Last_Name], [Emp_Name], [Emp_Gender], [Emp_Join_Date], [Emp_Dept_Id], [Emp_SubDepartment_Id], [Emp_Location_Id], [Emp_Desig_Id], [Employment_Type], [Emp_ReportingManager_Id], [Emp_Birth_Date], [Emp_Religion_Id], [Emp_Tribe_Id], [Emp_MaritalStatus_Id], [Emp_Anneversary_Date], [Emp_Children], [Emp_Dependents], [Emp_Nationality_Id], [Emp_MotherTongue_Id], [Emp_Ethnicity_Id], [Emp_Class_Id], [Is_Active], [Is_Separate], [Emp_IsBlackList], [Emp_BlackListReason], [Category_Id], [Emp_WeekOff_Type], [Holiday_Calendar_Id], [OrgUnit_Id], [Emp_Photo], [Emp_PaymentDeductionProfile_Id], [IS_First_Job_in_Kenya], [Emp_BlackListDate], [IS_PostData], [BoardingProcess_Status], [Retirement_Date], [Is_Probation], [Is_Contract], [Emp_IsOnHold], [Emp_HoldDate], [Emp_HoldRemarks], [Position_Id], [Latitude], [Langitude], [Emp_Signature], [MasterOne_Id], [MasterTwo_Id], [IsDirector], [IsExpatriate], [Last_Job_In_Rwanda_For_Expatriate], [StaffCategory], [Highest_Skill_Obtained], [Highest_Academic_Level], [IsJunior], [Emp_AgedDependent], [Emp_DisabledDependents], [Old_Age_Relief_Applicable], [Highest_Training_by_Employer], [Duration_Of_Training], [Request_Status], [Is_MetroCity], [EmailDocumentPassword], [Emp_SageCompayRuleCode], [Login_C_Id], [CSysDate], [Login_U_Id], [USysDate], [Login_D_Id], [DSysDate], [RemoteId], [ManualRemoteId], [Is_Deleted], [Emp_CMUChildren], [Emp_TransportLocation_Id]) VALUES (1, 1, 4, N'EMP000004', N'AGL01659', NULL, N'Seth', NULL, N'Blay', N'Seth Blay', 7, CAST(N'2004-10-01T00:00:00.000' AS DateTime), 4, NULL, 1, 9, 1, NULL, CAST(N'1969-03-08T00:00:00.000' AS DateTime), NULL, NULL, NULL, NULL, 0, CAST(0.000000 AS Decimal(18, 6)), NULL, NULL, NULL, 23, 1, 0, 0, NULL, 8, 1, 1, 1, NULL, 1, 0, NULL, 0, 0, NULL, 0, 0, 0, NULL, NULL, 2, NULL, NULL, NULL, NULL, 1, NULL, 0, NULL, 4, NULL, NULL, 1, 0, NULL, 0, NULL, NULL, 1, 0, NULL, NULL, 1, CAST(N'2025-03-15T16:16:21.807' AS DateTime), 1, CAST(N'2026-02-10T07:30:28.450' AS DateTime), NULL, NULL, N'd4fbfae8-ad3a-45b5-a65d-898bf34b4d1b', NULL, 0, NULL, NULL)
+GO
+SET IDENTITY_INSERT [dbo].[tblEmployee] OFF
+GO

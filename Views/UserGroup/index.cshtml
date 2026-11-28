@@ -1,0 +1,79 @@
+﻿@{
+    ViewBag.Title = " UserGroup ";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/editor/2.2.2/css/editor.dataTables.min.css" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/editor/2.2.2/js/dataTables.editor.min.js"></script>
+
+<h2> UserGroup </h2>
+
+<table id="UserGroupsTable" class="display" style="width:100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Code</th>
+            <th>Description</th>
+            <th>Created By</th>
+            <th>Created Date</th>
+            <th>ModifiedBy</th>
+            <th>Modified Date</th>
+        </tr>
+    </thead>
+</table>
+
+<script>
+    var editor;
+
+    $(document).ready(function () {
+
+        editor = new $.fn.dataTable.Editor({
+            ajax: {
+                url: '@Url.Action("CRUD", "UserGroup")',
+                type: 'POST'
+            },
+            table: "#UserGroupsTable",
+
+            fields: [
+                { label: "Code", name: "Code" },
+                { label: "Description", name: "Description" },
+                { label: "CreatedBy", name: "CreatedBy" },
+                { label: "DateCreated", name: "DateCreated", type: "datetime", def: function () { return new Date(); }, format: "YYYY-MM-DD" },
+                { label: "ModifiedBy", name:"ModifiedBy" },
+                { label: "DateModified", name: "DateModified", type: "datetime", def: function () { return new Date(); }, format: "YYYY-MM-DD" }
+
+            ]
+        });
+
+        $('#UserGroupsTable').DataTable({
+            dom: "Bfrtip",
+
+            ajax: {
+                url: '@Url.Action("CRUD", "UserGroup")',
+                type: 'POST'
+            },
+
+            columns: [
+                { data: "ID" },
+                { data: "Code"},
+                { data: "Description" },
+                { data: "CreatedBy"},
+                { data: "DateCreated" },
+                { data: "ModifiedBy" },
+                { data: "DateModified" }
+
+            ],
+
+            select: true,
+
+            buttons: [
+                { extend: "create", editor: editor },
+                { extend: "edit", editor: editor },
+                { extend: "remove", editor: editor }
+            ]
+        });
+
+    });
+</script>

@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/Nav.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+    <!-- HEADER -->
+	<header class="header">
+		<div class="header__content">
+			<a class="logo navbar-brand" href="#">Report Generator</a>
+
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false" aria-controls="mainNav">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="mainNav">
+				<ul class="nav navbar-nav navbar-right nav__list">
+							<!-- DASHBOARD -->
+							<li class="nav__item">
+								<a class="nav__link" href="@Url.Action("Index","Dashboard")">Dashboard</a>
+							</li>
+
+                            <!-- REPORT -->
+							<li class="nav__item dropdown">
+								<a class="nav__link dropdown-toggle" href="#" id="reportDropdown" role="button" data-toggle="dropdown" aria-expanded="false">
+                                    Report
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="reportDropdown">
+                                    <li><a class="dropdown-item" href="@Url.Action("Index","Query")">Query</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index","Company")">Company</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index","ReadRPT")">LoadReport</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index","Consolidation")">Consolidation</a></li>
+
+                                </ul>
+                            </li>
+
+							<!-- USER -->
+							<li class="nav__item dropdown">
+								<a class="nav__link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-expanded="false">
+									User
+								</a>
+                                <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                                    <li><a class="dropdown-item" href="@Url.Action("Index","User")">Users</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index","UserGroup")">UserGroup</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index","AccessRight")">AccessRight</a></li>
+                                </ul>
+                            </li>
+
+							<li class="nav__item">
+								<a class="nav__link logout-btn" href="@Url.Action("Logout","Home")">Log out</a>
+							</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+    <main class="container-body">
+        @RenderBody()
+    </main> 
+
+    <!-- Scripts -->
+	@Scripts.Render("~/bundles/jquery")
+
+	<script>
+		(function($){
+			// Diagnostics (non-blocking)
+			try { console.info('jQuery present:', !!window.jQuery, window.jQuery && window.jQuery.fn && window.jQuery.fn.jquery); } catch(e){}
+
+			$(function(){
+				var $panel = $('#mainNav');
+				var $toggle = $('.navbar-toggle');
+
+				// Mobile toggler: robust open/close with aria updates
+                $toggle.on('click', function(e){
+                    e.preventDefault();
+                    // Toggle CSS-driven open/close (max-height transition) for smooth animation
+                    var isOpen = $panel.hasClass('show');
+                    if (isOpen) {
+                        $panel.removeClass('show in');
+                        $toggle.attr('aria-expanded','false');
+                    } else {
+                        $panel.addClass('show in');
+                        $toggle.attr('aria-expanded','true');
+                    }
+                });
+
+                // Close mobile panel when clicking outside
+                $(document).on('click touchstart', function(e){
+                    // match the CSS breakpoint used for mobile styles (650px)
+                    if ($(window).width() >= 650) return;
+                    if ($panel.length && !$panel.is(e.target) && $panel.has(e.target).length === 0 && !$toggle.is(e.target) && $toggle.has(e.target).length === 0) {
+                        if ($panel.hasClass('show')) {
+                            $panel.removeClass('show in');
+                            $toggle.attr('aria-expanded','false');
+                        }
+                    }
+                });
+
+				$panel.on('click touchstart', function(e){ e.stopPropagation(); });
+
+				var hideTimers = new WeakMap();
+                function showMenu($li) {
+                    clearTimeout(hideTimers.get($li));
+                    $li.addClass('show');
+                    $li.children('.dropdown-menu').attr('aria-hidden','false').addClass('show');
+                }
+                function hideMenu($li) {
+                    var t = setTimeout(function(){
+                        $li.removeClass('show');
+                        $li.children('.dropdown-menu').attr('aria-hidden','true').removeClass('show');
+                    }, 200);
+                    hideTimers.set($li, t);
+                }
+
+				function enableHover(){
+					$('.nav__item.dropdown').off('.navhover');
+					$('.nav__item.dropdown').each(function(){
+                        var $li = $(this);
+                        $li.on('mouseenter.navhover', function(){ if ($(window).width() < 650) return; showMenu($li); });
+                        $li.on('mouseleave.navhover', function(){ if ($(window).width() < 650) return; hideMenu($li); });
+						$li.children('.dropdown-menu').on('mouseenter.navhover', function(){ clearTimeout(hideTimers.get($li)); }).on('mouseleave.navhover', function(){ hideMenu($li); });
+					});
+				}
+				enableHover();
+				$(window).on('resize', function(){ enableHover(); });
+
+				// Mobile: toggle submenu on click
+                $('.nav__item.dropdown > .nav__link').on('click', function(e){
+					var $link = $(this); var $li = $link.closest('.nav__item'); var $menu = $li.children('.dropdown-menu');
+                    if ($(window).width() < 650) {
+                        e.preventDefault();
+                        if ($li.hasClass('show')) {
+                            $li.removeClass('show');
+                            $menu.attr('aria-hidden','true').removeClass('show');
+                            $link.attr('aria-expanded','false');
+                        } else {
+                            $li.addClass('show');
+                            $menu.attr('aria-hidden','false').addClass('show');
+                            $link.attr('aria-expanded','true');
+                        }
+					} else { var href = $link.attr('href'); if (!href || href === '#' || href.indexOf('javascript:') === 0) { e.preventDefault(); } }
+				});
+
+				// Close mobile panel after selecting a dropdown item (navigation)
+                $('.dropdown-menu .dropdown-item').on('click', function(){ if ($(window).width() < 650) { $panel.removeClass('show in'); $toggle.attr('aria-expanded','false'); } });
+
+			});
+		})(window.jQuery);
+	</script>
+
+	@RenderSection("scripts", required: false)
+
+</body>
+</html>

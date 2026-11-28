@@ -1,0 +1,118 @@
+﻿/* Full page */
+body {
+    margin: 0;
+    background: #f4f6f8;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Center the card */
+.report-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Card */
+.report-card {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+}
+
+    /* Header */
+    .report-card .jumbotron {
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        padding: 25px;
+        margin: -35px -35px 30px -35px;
+        border-radius: 12px 12px 0 0;
+        text-align: center;
+    }
+
+        .report-card .jumbotron h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .report-card .jumbotron p {
+            margin: 0;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+    /* Rows */
+    .report-card .row {
+        margin-bottom: 18px;
+    }
+
+    /* Remove Bootstrap column restrictions */
+    .report-card .col-md-4 {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+    }
+
+    /* Dropdowns */
+    .report-card select {
+        width: 100%;
+        height: 45px;
+        padding: 0 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: #fff;
+        color: #333;
+        font-size: 15px;
+        outline: none;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .report-card select:focus {
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.15);
+        }
+
+    /* Button */
+    .report-card button {
+        width: 100%;
+        height: 45px;
+        border: none;
+        border-radius: 6px;
+        background: #2a5298;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+        .report-card button:hover {
+            background: #1e3c72;
+        }
+
+/* Mobile */
+@media (max-width: 600px) {
+    .report-container {
+        padding: 15px;
+    }
+
+    .report-card {
+        padding: 25px;
+    }
+
+        .report-card .jumbotron {
+            margin: -25px -25px 25px -25px;
+        }
+
+            .report-card .jumbotron h1 {
+                font-size: 24px;
+            }
+}

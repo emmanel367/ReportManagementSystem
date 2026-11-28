@@ -1,0 +1,58 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/select/1.7.0/css/select.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/editor/2.2.2/css/editor.dataTables.min.css" />
+
+<table id="Table_Company" class="table" width="100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+@section Scripts {
+    <script type="text/javascript">
+        var Editor_Company;
+        var DataTable_Company;
+        $(document).ready(function () {
+
+            /* Company: Start */
+            Editor_Company = new $.fn.dataTable.Editor({
+                ajax: '/Company/CRUD',
+                table: '#Table_Company',
+                fields: [
+                    { label: 'ID', name: 'ID' },
+                    { label: 'Description', name: 'Description' }
+                    ]
+                });
+        //
+        DataTable_Company = $('#Table_Company').DataTable(
+            {
+                dom: 'Bfrtip',
+                ajax: {
+                    url: '/Company/CRUD'
+                },
+                columns: [
+                    { data: 'ID' },
+                    { data: 'Description' }
+                ],
+                select: true,
+                buttons: [
+                    { extend: 'create', editor: Editor_Company },
+                    { extend: 'edit', editor: Editor_Company },
+                    { extend: 'remove', editor: Editor_Company }
+                ]
+            }
+        );
+                /* Company: End */
+            });
+    </script>
+}

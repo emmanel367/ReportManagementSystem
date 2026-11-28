@@ -1,0 +1,37 @@
+﻿body {
+    /*background-color:chartreuse;*/
+    padding-top: 60px;
+    /*padding-bottom: 1%;
+    padding-left: 1%;
+    padding-right: 1%;*/
+    font-family: Corbel, 'Franklin Gothic Medium', 'Gill Sans', 'Gill Sans MT';
+    /*color: darkgreen;*/
+}
+
+/*@media print {
+    .dt-print-view {
+        font-family: Corbel, 'Franklin Gothic Medium', 'Gill Sans', 'Gill Sans MT';
+    }*/
+    /*table {
+        font-family: Corbel, 'Franklin Gothic Medium', 'Gill Sans', 'Gill Sans MT';
+    }*/
+/*}*/
+
+/*@media print {
+    h4 {
+        font-family: cursive;
+        font-style: italic;
+        color: red;
+    }
+
+    div {
+        font-size:initial;
+        font-family: Corbel, Verdana, Geneva, Tahoma, sans-serif;
+        color: green;
+        font-style: normal;
+    }
+
+    button {
+        display: none;
+    }
+}*/

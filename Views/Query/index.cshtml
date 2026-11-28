@@ -1,0 +1,59 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/editor/2.2.2/css/editor.dataTables.min.css" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/editor/2.2.2/js/dataTables.editor.min.js"></script>
+
+<script type="text/javascript">
+
+    var Editor_Query;
+    var DataTable_Query;
+
+    $(document).ready(function () {
+
+        /* Query: Start */
+        Editor_Query = new $.fn.dataTable.Editor({
+            ajax: '/Query/CRUD',
+            table: '#Table_Query',
+            fields: [
+                { label:'ID', name:'ID'},
+                { label: 'Description', name: 'Description' }
+            ]
+        });
+        //
+        DataTable_Query = $('#Table_Query').DataTable(
+            {
+                dom: 'Bfrtip',
+                ajax: {
+                    url: '/Query/CRUD'
+                },
+                columns: [
+                    { data: 'ID' },
+                    { data: 'Description' }
+                ],
+                select: true,
+                buttons: [
+                    { extend: 'create', editor: Editor_Query },
+                    { extend: 'edit', editor: Editor_Query },
+                    { extend: 'remove', editor: Editor_Query }
+                ]
+            }
+        );
+        /* Query: End */
+    });
+</script>
+
+<table id="Table_Query" class="table" width="100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>

@@ -1,0 +1,187 @@
+﻿@{
+    ViewBag.Title = " User ";
+}
+
+<link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/select/1.7.0/css/select.dataTables.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/editor/2.2.2/css/editor.dataTables.min.css" rel="stylesheet" />
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/select/1.7.0/js/dataTables.select.min.js"></script>
+<script src="https://cdn.datatables.net/editor/2.2.2/js/dataTables.editor.min.js"></script>
+
+
+<h2>User</h2>
+
+<table id="usersTable" class="display" style="width:100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Password</th>
+            <th>Email</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Created By</th>
+            <th>Created Date</th>
+            <th>Modified By</th>
+            <th>Modified Date</th>
+            <th>Last Login</th>
+            <th>Phone</th>
+            <th>Active</th>
+            <th>User Group</th>
+        </tr>
+    </thead>
+</table>
+
+<script>
+    var editor;
+
+    $(document).ready(function () {
+
+        editor = new $.fn.dataTable.Editor({
+            ajax: {
+                url: '@Url.Action("CRUD", "User")',
+                type: 'POST'
+            },
+
+            table: "#usersTable",
+
+            fields: [
+                { label: "Username", name: "Username" },
+                { label: "Password", name: "Password", type: "password" },
+                { label: "Email", name: "Email"},
+                { label: "First Name", name: "FirstName" },
+
+                {
+                    label: "Last Name",
+                    name: "LastName"
+                },
+
+                {
+                    label: "CreatedBy",
+                    name: "CreatedBy"
+                },
+
+                {
+                    label: "CreatedDate",
+                    name: "CreatedDate",
+                    type: "datetime",
+                    def: function () {
+                        return new Date();
+                    },
+                    format: "YYYY-MM-DD"
+                },
+
+                {
+                    label: "ModifiedBy",
+                    name: "ModifiedBy"
+                },
+
+                {
+                    label: "ModifiedDate",
+                    name: "ModifiedDate",
+                    type: "datetime",
+                    def: function () {
+                        return new Date();
+                    },
+                    format: "YYYY-MM-DD"
+                },
+
+                {
+                    label: "Last_Login",
+                    name: "Last_Login",
+                    type: "datetime",
+                    def: function () {
+                        return new Date();
+                    },
+                    format: "YYYY-MM-DD"
+                },
+
+                {
+                    label: "Phone",
+                    name: "Phone"
+                },
+
+                {
+                    label: "Active",
+                    name: "Active",
+                    type: "checkbox",
+                    separator: "|",
+                    options: [
+                        {
+                            label: '',
+                            value: true
+                        }
+                    ]
+                },
+
+                {
+                    label: "Reset Password",
+                    name: "Reset_Password",
+                    type: "checkbox",
+                    separator: "|",
+                    options: [
+                        {
+                            label: '',
+                            value: true
+                        }
+                    ]
+                },
+
+                {
+                    label: "User Group ID",
+                    name: "UserGroupID"
+                }
+            ]
+        });
+
+
+        $('#usersTable').DataTable({
+            dom: "Bfrtip",
+
+            ajax: {
+                url: '@Url.Action("CRUD", "User")',
+                type: 'POST'
+            },
+
+            columns: [
+                { data: "ID" },
+                { data: "UserName" },
+                { data: "Password" },
+                { data: "Email" },
+                { data: "FirstName" },
+                { data: "LastName" },
+                { data: "CreatedBy" },
+                { data: "CreatedDate" },
+                { data: "ModifiedBy" },
+                { data: "ModifiedDate" },
+                { data: "Last_Login" },
+                { data: "Phone" },
+                { data: "Active" },
+                { data: "UserGroupID" }
+            ],
+
+            select: true,
+
+            buttons: [
+                {
+                    extend: "create",
+                    editor: editor
+                },
+                {
+                    extend: "edit",
+                    editor: editor
+                },
+                {
+                    extend: "remove",
+                    editor: editor
+                }
+            ]
+        });
+    });
+</script>
