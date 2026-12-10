@@ -38,4 +38,4 @@ A web-based application for configuring and generating business reports. Users c
 
 ## License
 
-No license is currently specified for this project.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
