@@ -1,6 +1,6 @@
---Create Database [EnquestWeb_AGL];
+--Create Database [Request_APL];
 --GO
---Use [EnquestWeb_AGL];
+--Use [Request_APL];
 --GO
 
 CREATE TABLE [dbo].[tblEmployee](
