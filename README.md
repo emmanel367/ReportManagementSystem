@@ -1,41 +1,146 @@
 # Report Management System
 
-A web-based application for configuring and generating business reports. Users can select a company, report, and reporting periods, then view generated reports in the application. The project also includes administration pages for managing users and report-related settings.
+### Business Reporting and Administration Platform
+
+## About the Project
+
+The **Report Management System** is a web-based application developed to simplify the configuration, generation, and management of business reports.
+
+The application allows users to select a company, choose a report, specify reporting periods, and view generated reports directly within the system.
+
+It also provides administrative functionality for managing users, user groups, access rights, company records, report queries, and report consolidation settings.
+
+The project demonstrates the use of ASP.NET MVC 5 and Crystal Reports to build a structured business reporting solution.
 
 ## Features
 
-- Sign in and sign out
-- Dashboard with charts and summary visualizations
-- Select a company, report, and reporting periods to load a report
-- View reports through the integrated report viewer
-- Create, edit, and remove company and query entries
-- Configure report consolidations
-- Manage users, user groups, and access rights
+### Reporting and Dashboard
+- Interactive dashboard with charts and summary visualizations.
+- Select companies and reports.
+- Specify reporting periods.
+- Generate and view reports through the integrated Crystal Reports viewer.
 
-## Technology
+### Administration and Configuration
+- Create, edit, and delete company records.
+- Manage report query entries.
+- Configure report consolidations.
+- Manage user accounts.
+- Manage user groups.
+- Configure access rights and permissions.
 
-- ASP.NET MVC 5 with C# and Razor
-- .NET Framework 4.7.2
-- Crystal Reports
-- jQuery, Bootstrap, DataTables, and Chart.js
+### Authentication
+- User sign-in and sign-out functionality.
 
-## Project Layout
+## Technology Stack
 
-- `Controllers/` - MVC controllers and application actions
-- `Models/` - application models
-- `Views/` - Razor pages and shared layouts
-- `Reports/` - report definitions and report viewer files
-- `Content/` - stylesheets
-- `Scripts/` - client-side scripts and libraries
-- `App_Start/` - application startup configuration
+The application is built using Microsoft technologies and supporting frontend libraries.
 
-## Run Locally
+| Technology | Purpose |
+|---|---|
+| C# | Primary programming language |
+| ASP.NET MVC 5 | Web application framework |
+| .NET Framework 4.7.2 | Application runtime |
+| Razor | Server-side view rendering |
+| Crystal Reports | Report generation and viewing |
+| jQuery | Client-side interactions |
+| Bootstrap | Responsive interface styling |
+| DataTables | Interactive data tables |
+| Chart.js | Dashboard charts and visualizations |
 
-1. Open `ReportManagementSystem.sln` in Visual Studio.
-2. Restore the NuGet packages.
-3. Ensure the required .NET Framework and Crystal Reports runtime are available.
-4. Build and run the web project with IIS Express.
+## Project Structure
+
+The application follows the ASP.NET MVC 5 architectural pattern.
+
+```text
+ReportManagementSystem/
+├── Controllers/         # MVC controllers and application actions
+├── Models/              # Application data models
+├── Views/               # Razor views and shared layouts
+├── Reports/             # Report definitions and viewer files
+├── Content/             # CSS files and stylesheets
+├── Scripts/             # JavaScript files and libraries
+├── App_Start/           # Application startup configuration
+├── App_Data/            # Application data files, if configured
+├── Web.config           # Application configuration
+├── Global.asax          # Application entry point
+└── ReportManagementSystem.sln
+```
+
+*Note: The structure above is based on the supplied project layout. Adjust it to match the actual repository.*
+
+## Getting Started
+
+Follow the instructions below to run the application locally.
+
+### Prerequisites
+
+Before setting up the project, ensure you have:
+
+- Windows operating system.
+- Microsoft Visual Studio with ASP.NET and web development support.
+- .NET Framework 4.7.2 Developer Pack or targeting pack.
+- Crystal Reports for Visual Studio.
+- Compatible Crystal Reports runtime.
+- IIS Express.
+- NuGet package restoration support.
+
+### Installation and Setup
+
+**1. Clone the repository**
+
+```bash
+git clone <YOUR_GIT_URL>
+```
+
+**2. Open the solution**
+
+Navigate to the project directory and open:
+
+```text
+ReportManagementSystem.sln
+```
+
+using Microsoft Visual Studio.
+
+**3. Restore NuGet packages**
+
+In Visual Studio:
+
+- Open the solution.
+- Right-click the solution in Solution Explorer.
+- Select Restore NuGet Packages.
+
+**4. Configure the application**
+
+Review the application's `Web.config` file and configure any required connection strings and environment-specific settings.
+
+Ensure that the necessary database and reporting dependencies are available.
+
+**5. Configure Crystal Reports**
+
+Install the compatible Crystal Reports for Visual Studio components and runtime required by the application.
+
+**6. Build and run**
+
+- Select the web project as the startup project.
+- Build the solution.
+- Run the application using IIS Express.
+
+The application should open in your default browser.
+
+## Reporting
+
+The application integrates Crystal Reports to display business reports based on the selected company, report configuration, and reporting periods.
+
+The report viewer provides users with access to generated reports within the application.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for more information.
+
+---
+
+**Report Management System**  
+A business reporting solution built with ASP.NET MVC 5, C#, and Crystal Reports.
