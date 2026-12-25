@@ -89,7 +89,7 @@ Before setting up the project, ensure you have:
 **1. Clone the repository**
 
 ```bash
-git clone <YOUR_GIT_URL>
+git clone <github.com/emmanel367/ReportManagementSystem>
 ```
 
 **2. Open the solution**
